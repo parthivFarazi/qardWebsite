@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import styles from './TeamSection.module.css';
 
 const teamMembers = [
@@ -8,21 +9,21 @@ const teamMembers = [
     title: "Co-Founder & CEO",
     bio: "Georgia Tech computer science student, previously SWE intern @ Amazon & Chick-fil-A, and backend SWE @ Doordash",
     linkedin: "https://www.linkedin.com/in/ronak-agarwal9/",
-    img: "./team/ronakAgarwal.jpeg", // update paths as needed
+    img: "/team/ronakAgarwal.jpeg", // optimized public path
   },
   {
     name: "Vinay Govindaraju",
     title: "Co-Founder & CFO/COO",
     bio: "Georgia Tech economics student, previous investments and insights intern @ Tech Square Ventures, and corporate venture capital @ Catalyst by Wellstar",
     linkedin: "https://www.linkedin.com/in/vinaygovindaraju9/",
-    img: "./team/vinay.jpeg",
+    img: "/team/vinay.jpeg",
   },
   {
     name: "Donovan Liao",
     title: "Co-Founder & CTO",
     bio: "Ohio State CS student, previously Gen AI @ Cleveland Clinic, Co-Founder of Binder Studio",
     linkedin: "https://www.linkedin.com/in/donovan-liao-7a7a03246/",
-    img: "./team/donovanLiao.jpeg",
+    img: "/team/donovanLiao.jpeg",
   }
 ];
 
@@ -58,14 +59,15 @@ export default function TeamSection() {
         {teamMembers.map((member) => (
           <div className={styles['team-card']} key={member.name}>
             {isVisible && (
-              <img
+              <Image
                 src={member.img}
                 alt={member.name}
                 className={styles['team-card-img']}
-                loading="lazy"
-                decoding="async"
                 width={96}
                 height={96}
+                sizes="96px"
+                quality={70}
+                priority={false}
               />
             )}
             <a
@@ -95,7 +97,7 @@ export default function TeamSection() {
       <div className={styles['team-cta']}>
         <div className={styles['team-cta-title']}>join our team</div>
         <div className={styles['team-cta-desc']}>
-          We're always looking for passionate people to help us build the future of financial management.
+          We&apos;re always looking for passionate people to help us build the future of financial management.
         </div>
         <a
           href="https://www.qard.dev/careers"

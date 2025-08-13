@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import ScrollKeywordsSection from "./components/ScrollKeywordsSection";
 // Removed: import ThreeDCard from "./components/ThreeDCard";
 import MissionSection from "./components/MissionStatement";
@@ -16,36 +16,39 @@ export default function Home() {
   const [cardState, setCardState] = useState<"over" | "background" | "hidden">(
     "over"
   );
+  const cardStateRef = useRef<"over" | "background" | "hidden">(cardState);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
       const scrollY = window.scrollY;
       const windowHeight = window.innerHeight;
 
-      const heroEnd = windowHeight;
       const keywordsEnd = windowHeight * 2;
       const teamStart = windowHeight * 5;
-      const waitlistStart = windowHeight * 7;
 
-      let newState: "over" | "background" | "hidden";
+      const nextState: "over" | "background" | "hidden" =
+        scrollY < keywordsEnd ? "over" : scrollY < teamStart ? "background" : "hidden";
 
-      if (scrollY < keywordsEnd) {
-        newState = "over";
-      } else if (scrollY >= keywordsEnd && scrollY < teamStart) {
-        newState = "background";
-      } else if (scrollY >= teamStart && scrollY < waitlistStart) {
-        newState = "background";
-      } else {
-        newState = "hidden";
+      if (nextState !== cardStateRef.current) {
+        cardStateRef.current = nextState;
+        setCardState(nextState);
       }
-
-      if (newState !== cardState) setCardState(newState);
     };
 
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [cardState]);
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleJoinWaitlistClick = () => {
     const el = document.getElementById("waitlist");
@@ -73,7 +76,6 @@ export default function Home() {
           top: "24px",
           left: "24px",
           zIndex: 99999,
-          cursor: "pointer",
           pointerEvents: "auto",
         }}
         onClick={handleLogoClick}

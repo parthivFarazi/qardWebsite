@@ -1,19 +1,21 @@
 "use client";
+import { useRef } from 'react';
 import { Canvas, useFrame, useLoader } from '@react-three/fiber';
-import { TextureLoader } from 'three';
+import { TextureLoader, Mesh } from 'three';
 
 function CardMesh({ front, back }: { front: string; back: string }) {
   const frontTexture = useLoader(TextureLoader, front);
   const backTexture = useLoader(TextureLoader, back);
+  const meshRef = useRef<Mesh | null>(null);
 
-  useFrame((state) => {
-    if (state.mesh) {
-      state.mesh.rotation.y += 0.01;
+  useFrame(() => {
+    if (meshRef.current) {
+      meshRef.current.rotation.y += 0.01;
     }
   });
 
   return (
-    <mesh>
+    <mesh ref={meshRef}>
       <boxGeometry args={[9.9264, 6.25, 0.1]} />
       <meshBasicMaterial attach="material-4" map={frontTexture} />
       <meshBasicMaterial attach="material-5" map={backTexture} />
