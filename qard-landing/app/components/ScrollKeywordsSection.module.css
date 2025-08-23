@@ -27,7 +27,7 @@
     top: 10vh;
     left: 5vw;
     font-size: 3vw; /* smaller overall */
-    max-width: 35vw;
+    max-width: 45vw;
   }
   
   .keywordItem:nth-child(2) {
@@ -61,12 +61,7 @@
     line-height: 1.2;
     color: inherit;
     margin-top: 0;
-    /* Ensure max two lines with ellipsis if needed */
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
+    /* Allow text to wrap naturally without truncation */
     white-space: normal;
   }
   

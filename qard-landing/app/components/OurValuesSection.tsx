@@ -12,7 +12,7 @@ export default function ValueSection() {
           className="relative font-[400] text-white text-[3.5vw] leading-[1.15] max-w-[65vw] z-20"
           style={{ letterSpacing: "-.02em" }}
         >
-          We believe in putting our customers' benefits first, prioritizing transparency and security. every feature we build starts with understanding how we can serve our customers and provide tangible value for our community of Qard users.
+          We believe in putting our customers&apos; benefits first, prioritizing transparency and security. every feature we build starts with understanding how we can serve our customers and provide tangible value for our community of Qard users.
         </h1>
         {/* Card - behind, slightly lower */}
         <div

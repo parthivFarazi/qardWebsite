@@ -4,19 +4,19 @@ import styles from './ScrollKeywordsSection.module.css';
 
 const keywords = [
   {
-    label: 'Set it and forget it',
+    label: 'Easy Access',
     description:
-      'we select the best card for every purchase in REAL-TIME, maximizing your rewards with zero effort',
+      'Know what card to use for every purchase. Recommendations live right in your apple wallet, or in the app.',
   },
   {
-    label: 'Smarter spending',
+    label: 'Smarter Recs',
     description:
-      'our AI ensures you get the highest rewards rate for every transaction, making your money work harder',
+      'We use AI to recommend the best card for every purchase.',
   },
   {
-    label: 'Never miss a perk',
+    label: 'Card Farm',
     description:
-      "automatically opt-in to new rewards and credit card perks as soon as they're released",
+      "more cards = more rewards.",
   },
 ];
 
