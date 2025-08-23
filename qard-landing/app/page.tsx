@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import ScrollKeywordsSection from "./components/ScrollKeywordsSection";
 // Removed: import ThreeDCard from "./components/ThreeDCard";
-import MissionSection from "./components/MissionStatement";
-import StorySection from "./components/StorySection";
-import ValueSection from "./components/OurValuesSection";
+// import MissionSection from "./components/MissionStatement";
+// import StorySection from "./components/StorySection";
+// import ValueSection from "./components/OurValuesSection";
 import TeamSection from "./components/TeamSection";
 import SignupFormSection from "./components/SignupFormSection";
 import Footer from "./components/Footer";
@@ -80,9 +81,11 @@ export default function Home() {
         }}
         onClick={handleLogoClick}
       >
-        <img
+        <Image
           src="/qardlogo2.png"
           alt="Qard Logo"
+          width={100}
+          height={100}
           style={{
             height: "100px",
             width: "auto",
@@ -124,9 +127,9 @@ export default function Home() {
             "
             style={{ letterSpacing: "-0.02em" }}
           >
-            MAXIMIZE REWARDS
+            More Rewards,
             <br />
-            MINIMIZE EFFORT
+            Less Effort.
           </h1>
         </div>
 
@@ -134,7 +137,7 @@ export default function Home() {
         <div
           className="absolute z-30 text-white text-[1vw] font-light tracking-widest"
           style={{
-            top: "30%",
+            top: "15%",
             right: "4vw",
             maxWidth: "380px",
             textAlign: "right",
@@ -144,8 +147,7 @@ export default function Home() {
             pointerEvents: "auto",
           }}
         >
-          Qard stores your cards and instantly picks the best one for every
-          purchase—so you earn more with zero effort.
+          Founded by three college students who wanted credit card rewards to be easier.
         </div>
       </section>
 
@@ -155,12 +157,9 @@ export default function Home() {
       {/* 3D Rotating Card - restored to Framer Motion version */}
       {cardState !== "hidden" && (
         <CardDisplay zIndex={cardState === "over" ? 15 : 5} />
-      )}
+      )}  
 
       {/* Page Sections */}
-      <MissionSection />
-      <StorySection />
-      <ValueSection />
       <TeamSection />
       <SignupFormSection />
       <Footer />

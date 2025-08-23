@@ -54,7 +54,7 @@ export default function TeamSection() {
 
   return (
     <div ref={sectionRef} className={styles['team-section-overlay']}>
-      <h2 className={styles['team-title']}>meet our team</h2>
+      <h2 className={styles['team-title']}>meet the team</h2>
       <div className={styles['team-cards']}>
         {teamMembers.map((member) => (
           <div className={styles['team-card']} key={member.name}>
@@ -93,20 +93,6 @@ export default function TeamSection() {
             </a>
           </div>
         ))}
-      </div>
-      <div className={styles['team-cta']}>
-        <div className={styles['team-cta-title']}>join our team</div>
-        <div className={styles['team-cta-desc']}>
-          We&apos;re always looking for passionate people to help us build the future of financial management.
-        </div>
-        <a
-          href="https://www.qard.dev/careers"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles['team-cta-btn']}
-        >
-          View Open Positions
-        </a>
       </div>
     </div>
   );
